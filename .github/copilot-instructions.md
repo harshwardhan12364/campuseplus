@@ -1,0 +1,3 @@
+- Build CampusPulse as a React, Vite, Tailwind, Lucide, Recharts application.
+- Keep the MVP local-first but structured for Supabase and role-based access.
+- Never commit secrets or fake live integration claims.
