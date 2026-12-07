@@ -128,7 +128,7 @@ The Vite application can be deployed to Vercel. Supabase can replace the browser
 
 Live deployment URL: Not yet configured and not claimed.
 
-GitHub repository URL: Not yet configured and not claimed.
+GitHub repository URL: https://github.com/harshwardhan12364/campuseplus
 
 ## Test coverage
 
