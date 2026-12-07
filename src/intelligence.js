@@ -37,6 +37,37 @@ export const findSimilarComplaints = (newComplaint, existingComplaints) => {
   })
 }
 
+export const calculateFixRisk = (complaints, now = new Date()) => {
+  const openComplaints = complaints.filter((complaint) => complaint.status !== 'Resolved')
+  const recurring = findRecurringIssues(complaints)
+
+  const priorityScore = openComplaints.reduce((score, complaint) => {
+    const priorityPoints = { Critical: 28, High: 20, Medium: 12, Low: 5 }
+    return score + (priorityPoints[complaint.priority] || 8)
+  }, 0)
+
+  const ageScore = openComplaints.reduce((score, complaint) => {
+    const ageDays = Math.max(0, (now - new Date(complaint.createdAt)) / 86400000)
+    return score + Math.min(18, Math.floor(ageDays / 2) * 2)
+  }, 0)
+
+  const recurrenceScore = Math.min(30, recurring.reduce((score, issue) => score + issue.count * 5, 0))
+  const locationCount = new Set(openComplaints.map((complaint) => `${complaint.building}|${complaint.room}`)).size
+  const concentrationScore = openComplaints.length ? Math.min(16, locationCount ? openComplaints.length / locationCount * 4 : 0) : 0
+
+  const score = Math.min(100, Math.round(priorityScore * 0.55 + ageScore * 0.25 + recurrenceScore * 0.15 + concentrationScore * 0.05))
+  const label = score >= 75 ? 'Critical' : score >= 50 ? 'High' : score >= 30 ? 'Moderate' : 'Stable'
+  const reasons = [
+    openComplaints.filter((complaint) => ['Critical', 'High'].includes(complaint.priority)).length > 0
+      ? 'active high or critical priorities'
+      : 'no active high-priority work',
+    recurring.length > 0 ? `${recurring.length} recurring location pattern(s)` : 'no confirmed recurrence pattern',
+    ageScore > 0 ? 'time pending has increased risk' : 'recently reported work',
+  ]
+
+  return { score, label, reasons }
+}
+
 export const findRecurringIssues = (complaints) => {
   const groups = new Map()
   complaints.forEach((complaint) => {

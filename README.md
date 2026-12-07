@@ -20,6 +20,7 @@ Colleges often manage maintenance requests through chats, calls and registers. C
 - Smart category, department, priority and action recommendations
 - Duplicate complaint suggestions based on text and location similarity
 - Recurring issue detection across location, room and category
+- Explainable Fix Risk score based on priority, pending age, recurrence and location concentration
 - Administrator assignment, priority and status controls
 - Maintenance staff task updates and resolution actions
 - Live charts and metrics calculated from current records
@@ -87,6 +88,7 @@ Reset demo data by removing `campuspulse-complaints` from browser local storage 
 - General repairs produce Low priority.
 - Duplicate suggestions compare text overlap and matching building/room without discarding reports.
 - Recurring issues require at least two matching building, room and category reports.
+- Fix Risk is a 0–100 transparent score; the UI shows the active reasons behind the score without using black-box AI.
 
 ## Environment variables
 
